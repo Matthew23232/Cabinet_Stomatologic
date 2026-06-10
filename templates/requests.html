@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Cereri{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Cereri</h1>
+            <p class="text-muted">Înregistrează cereri de programare și potrivește-le cu sloturi disponibile.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('adauga_cerere') }}" class="btn btn-primary">Adaugă cerere</a>
+            <form method="POST" action="{{ url_for('genereaza_programari') }}">
+                <button type="submit" class="btn btn-success">Generează programări</button>
+            </form>
+        </div>
+    </div>
+
+    <form class="row g-3 mb-4" method="GET">
+        <div class="col-md-4">
+            <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Caută pacient, serviciu sau mesaj">
+        </div>
+        <div class="col-md-4">
+            <select name="categorie_id" class="form-select">
+                <option value="">Toate serviciile</option>
+                {% for service in services %}
+                    <option value="{{ service.id }}" {% if selected_service == service.id %}selected{% endif %}>{{ service.nume }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-outline-primary">Filtrează</button>
+            <a href="{{ url_for('cereri') }}" class="btn btn-outline-secondary">Resetează</a>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr><th>#</th><th>Pacient</th><th>Serviciu</th><th>Dată preferată</th><th>Status</th><th>Acțiuni</th></tr>
+            </thead>
+            <tbody>
+                {% for cerere in requests %}
+                    <tr>
+                        <td>{{ cerere.id }}</td>
+                        <td>{{ cerere.pacient.nume }}<br><small>{{ cerere.pacient.email }}</small></td>
+                        <td>{{ cerere.serviciu.nume }}</td>
+                        <td>{{ cerere.data_preferata.strftime('%d-%m-%Y %H:%M') if cerere.data_preferata else '-' }}</td>
+                        <td>{{ cerere.status }}</td>
+                        <td>
+                            <form method="POST" action="{{ url_for('match_request', cerere_id=cerere.id) }}" style="display:inline">
+                                <button type="submit" class="btn btn-sm btn-success" {% if cerere.status != 'în așteptare' %}disabled{% endif %}>Potrivește</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="6" class="text-center text-muted">Nu există cereri în acest moment.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

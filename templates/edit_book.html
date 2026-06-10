@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Editează Carte{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">Editează "{{ carte.titlu }}"</h1>
+
+    <!-- Formularul trimite datele către aceeași pagină, dar cu metoda POST -->
+    <form method="post">
+        <div class="mb-3">
+            <label for="titlu" class="form-label">Titlul Cărții</label>
+            <!-- "value" este pre-completat cu datele existente ale cărții -->
+            <input type="text" class="form-control" id="titlu" name="titlu" value="{{ carte.titlu }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="autor" class="form-label">Numele Autorului</label>
+            <input type="text" class="form-control" id="autor" name="autor" value="{{ carte.autor.nume }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="categorie" class="form-label">Categorie</label>
+            <input type="text" class="form-control" id="categorie" name="categorie" value="{{ carte.categorie.nume }}" required>
+        </div>
+
+        <button type="submit" class="btn btn-success">Salvează Modificările</button>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Anulează</a>
+    </form>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Disponibilitate{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Disponibilitate</h1>
+            <p class="text-muted">Adaugă sloturi și vezi disponibilitatea pe servicii.</p>
+        </div>
+        <a href="{{ url_for('adauga_disponibilitate') }}" class="btn btn-primary">Adaugă slot</a>
+    </div>
+
+    <form class="row g-3 mb-4" method="GET">
+        <div class="col-md-4">
+            <select name="categorie_id" class="form-select">
+                <option value="">Toate serviciile</option>
+                {% for service in services %}
+                    <option value="{{ service.id }}" {% if selected_service == service.id %}selected{% endif %}>{{ service.nume }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-8">
+            <button type="submit" class="btn btn-outline-primary">Filtrează</button>
+            <a href="{{ url_for('disponibilitate') }}" class="btn btn-outline-secondary">Resetează</a>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr><th>#</th><th>Serviciu</th><th>Dată și oră</th><th>Durată</th><th>Stare</th></tr>
+            </thead>
+            <tbody>
+                {% for slot in slots %}
+                    <tr>
+                        <td>{{ slot.id }}</td>
+                        <td>{{ slot.serviciu.nume }}</td>
+                        <td>{{ slot.data_ora.strftime('%d-%m-%Y %H:%M') }}</td>
+                        <td>{{ slot.durata_minute }} min</td>
+                        <td>
+                            {% if slot.disponibila %}
+                                <span class="badge bg-success">Disponibil</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Rezervat</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="5" class="text-center text-muted">Nu există sloturi înregistrate.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

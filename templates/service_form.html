@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Adaugă Serviciu{% endblock %}
+
+{% block content %}
+    <div class="mb-4">
+        <h1>Adaugă Serviciu</h1>
+        <p class="text-muted">Definește o categorie de servicii pentru cabinet.</p>
+    </div>
+
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Nume serviciu</label>
+            <input type="text" name="nume" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Descriere (opțional)</label>
+            <textarea name="descriere" class="form-control" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Salvează serviciul</button>
+        <a href="{{ url_for('servicii') }}" class="btn btn-secondary">Anulează</a>
+    </form>
+{% endblock %}

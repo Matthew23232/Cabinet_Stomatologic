@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Programări{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Programări</h1>
+            <p class="text-muted">Gestionează programările, filtrează pe servicii și reschedulează.</p>
+        </div>
+        <a href="{{ url_for('adauga_programare') }}" class="btn btn-primary">Adaugă programare</a>
+    </div>
+
+    <form class="row g-3 mb-4" method="GET">
+        <div class="col-md-4">
+            <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Caută pacient sau serviciu">
+        </div>
+        <div class="col-md-4">
+            <select name="categorie_id" class="form-select">
+                <option value="">Toate serviciile</option>
+                {% for service in services %}
+                    <option value="{{ service.id }}" {% if selected_service == service.id %}selected{% endif %}>{{ service.nume }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-outline-primary">Filtrează</button>
+            <a href="{{ url_for('programari') }}" class="btn btn-outline-secondary">Resetează</a>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr><th>#</th><th>Data</th><th>Pacient</th><th>Serviciu</th><th>Status</th><th>Acțiuni</th></tr>
+            </thead>
+            <tbody>
+                {% for appointment in appointments %}
+                    <tr>
+                        <td>{{ appointment.id }}</td>
+                        <td>{{ appointment.data_ora.strftime('%d-%m-%Y %H:%M') }}</td>
+                        <td>{{ appointment.pacient.nume }}</td>
+                        <td>{{ appointment.serviciu.nume }}</td>
+                        <td>{{ appointment.status }}</td>
+                        <td>
+                            <a href="{{ url_for('editeaza_programare', id=appointment.id) }}" class="btn btn-sm btn-warning">Refă</a>
+                            <form method="POST" action="{{ url_for('anuleaza_programare', id=appointment.id) }}" style="display:inline">
+                                <button type="submit" class="btn btn-sm btn-danger">Anulează</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="6" class="text-center text-muted">Nu există programări înregistrate.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

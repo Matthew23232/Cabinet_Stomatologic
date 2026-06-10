@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Adaugă Disponibilitate{% endblock %}
+
+{% block content %}
+    <div class="mb-4">
+        <h1>Adaugă Disponibilitate</h1>
+        <p class="text-muted">Înregistrează un slot liber pentru un serviciu dentar.</p>
+    </div>
+
+    <form method="POST">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Serviciu</label>
+                <select name="serviciu" class="form-select" required>
+                    {% for service in services %}
+                        <option value="{{ service.nume }}">{{ service.nume }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Dată și oră</label>
+                <input type="datetime-local" name="data_ora" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Durată (minute)</label>
+                <input type="number" name="durata_minute" class="form-control" value="30" min="10" required>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Salvează slot</button>
+            <a href="{{ url_for('disponibilitate') }}" class="btn btn-secondary">Anulează</a>
+        </div>
+    </form>
+{% endblock %}

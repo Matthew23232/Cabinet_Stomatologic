@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Dashboard Cabinet</h1>
+            <p class="text-muted">Gestionarea cererilor, disponibilităților, programărilor și stocurilor.</p>
+        </div>
+        <a href="{{ url_for('cereri') }}" class="btn btn-light btn-lg">Vezi cereri</a>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-primary h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Cereri totale</h5>
+                    <p class="display-6">{{ total_requests }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-warning h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Cereri în așteptare</h5>
+                    <p class="display-6">{{ pending_requests }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-success h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Programări</h5>
+                    <p class="display-6">{{ total_appointments }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-info h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Sloturi disponibile</h5>
+                    <p class="display-6">{{ available_slots }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row gy-4">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Cereri în așteptare</h5>
+                    <a href="{{ url_for('adauga_cerere') }}" class="btn btn-sm btn-primary">Adaugă cerere</a>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr><th>#</th><th>Pacient</th><th>Serviciu</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                        {% for cerere in pending %}
+                            <tr>
+                                <td>{{ cerere.id }}</td>
+                                <td>{{ cerere.pacient.nume }}</td>
+                                <td>{{ cerere.serviciu.nume }}</td>
+                                <td>{{ cerere.status }}</td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="4" class="text-center text-muted">Nicio cerere în așteptare.</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Programări viitoare</h5>
+                    <a href="{{ url_for('programari') }}" class="btn btn-sm btn-primary">Vezi programări</a>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr><th>#</th><th>Pacient</th><th>Serviciu</th><th>Dată</th></tr>
+                        </thead>
+                        <tbody>
+                        {% for programare in upcoming %}
+                            <tr>
+                                <td>{{ programare.id }}</td>
+                                <td>{{ programare.pacient.nume }}</td>
+                                <td>{{ programare.serviciu.nume }}</td>
+                                <td>{{ programare.data_ora.strftime('%d-%m-%Y %H:%M') }}</td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="4" class="text-center text-muted">Nicio programare viitoare.</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <h5>Servicii active</h5>
+        <div class="d-flex flex-wrap gap-2">
+            {% for service in services %}
+                <span class="badge bg-secondary">{{ service.nume }}</span>
+            {% else %}
+                <span class="text-muted">Nu există servicii definite.</span>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

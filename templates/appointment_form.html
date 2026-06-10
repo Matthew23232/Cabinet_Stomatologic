@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Editează' if appointment else 'Adaugă' }} Programare{% endblock %}
+
+{% block content %}
+    <div class="mb-4">
+        <h1>{{ 'Editează' if appointment else 'Adaugă' }} Programare</h1>
+        <p class="text-muted">Completează detaliile programării.</p>
+    </div>
+
+    <form method="POST">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Nume pacient</label>
+                <input type="text" name="nume" class="form-control" value="{{ appointment.pacient.nume if appointment else '' }}" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Telefon</label>
+                <input type="text" name="telefon" class="form-control" value="{{ appointment.pacient.telefon if appointment else '' }}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" value="{{ appointment.pacient.email if appointment else '' }}" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Serviciu</label>
+                <select name="serviciu" class="form-select" required>
+                    {% for service in services %}
+                        <option value="{{ service.nume }}" {% if appointment and appointment.serviciu_id == service.id %}selected{% endif %}>{{ service.nume }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Dată și oră</label>
+                <input type="datetime-local" name="data_ora" class="form-control" value="{{ appointment.data_ora.strftime('%Y-%m-%dT%H:%M') if appointment else '' }}" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Status</label>
+                <select name="status" class="form-select">
+                    <option value="confirmată" {% if appointment and appointment.status == 'confirmată' %}selected{% endif %}>Confirmată</option>
+                    <option value="anulată" {% if appointment and appointment.status == 'anulată' %}selected{% endif %}>Anulată</option>
+                    <option value="reasignată" {% if appointment and appointment.status == 'reasignată' %}selected{% endif %}>Reprogramată</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Salvează</button>
+            <a href="{{ url_for('programari') }}" class="btn btn-secondary">Anulează</a>
+        </div>
+    </form>
+{% endblock %}

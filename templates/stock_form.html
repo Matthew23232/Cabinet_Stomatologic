@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Editează' if item else 'Adaugă' }} produs în stoc{% endblock %}
+
+{% block content %}
+    <div class="mb-4">
+        <h1>{{ 'Editează' if item else 'Adaugă' }} produs în stoc</h1>
+        <p class="text-muted">Completează informațiile despre produs.</p>
+    </div>
+
+    <form method="POST">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Nume produs</label>
+                <input type="text" name="nume" class="form-control" value="{{ item.nume if item else '' }}" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Categorie</label>
+                <input type="text" name="categorie" class="form-control" value="{{ item.categorie if item else '' }}" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Cantitate</label>
+                <input type="number" name="cantitate" class="form-control" value="{{ item.cantitate if item else 0 }}" min="0" required>
+            </div>
+            <div class="col-md-1">
+                <label class="form-label">Unitate</label>
+                <input type="text" name="unitate" class="form-control" value="{{ item.unitate if item else 'buc' }}" required>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Salvează</button>
+            <a href="{{ url_for('stoc') }}" class="btn btn-secondary">Anulează</a>
+        </div>
+    </form>
+{% endblock %}

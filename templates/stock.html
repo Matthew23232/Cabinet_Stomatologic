@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Stoc{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Stoc</h1>
+            <p class="text-muted">Gestionează consumabilele și materialele cabinetului.</p>
+        </div>
+        <a href="{{ url_for('adauga_stoc') }}" class="btn btn-primary">Adaugă produs</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr><th>#</th><th>Produs</th><th>Categorie</th><th>Cantitate</th><th>Unitate</th><th>Acțiuni</th></tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                    <tr>
+                        <td>{{ item.id }}</td>
+                        <td>{{ item.nume }}</td>
+                        <td>{{ item.categorie }}</td>
+                        <td>{{ item.cantitate }}</td>
+                        <td>{{ item.unitate }}</td>
+                        <td>
+                            <a href="{{ url_for('editeaza_stoc', id=item.id) }}" class="btn btn-sm btn-warning">Editează</a>
+                            <form method="POST" action="{{ url_for('sterge_stoc', id=item.id) }}" style="display:inline">
+                                <button type="submit" class="btn btn-sm btn-danger">Șterge</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="6" class="text-center text-muted">Nu există produse în stoc.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

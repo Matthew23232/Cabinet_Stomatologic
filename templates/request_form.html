@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Adaugă Cerere{% endblock %}
+
+{% block content %}
+    <div class="mb-4">
+        <h1>Adaugă Cerere</h1>
+        <p class="text-muted">Completează detaliile pacientului și serviciul dorit.</p>
+    </div>
+
+    <form method="POST">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Nume pacient</label>
+                <input type="text" name="nume" class="form-control" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Telefon</label>
+                <input type="text" name="telefon" class="form-control">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Serviciu</label>
+                <select name="serviciu" class="form-select" required>
+                    {% for service in services %}
+                        <option value="{{ service.nume }}">{{ service.nume }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Dată preferată</label>
+                <input type="datetime-local" name="data_preferata" class="form-control">
+            </div>
+            <div class="col-12">
+                <label class="form-label">Mesaj</label>
+                <textarea name="mesaj" class="form-control" rows="3"></textarea>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Salvează cererea</button>
+            <a href="{{ url_for('cereri') }}" class="btn btn-secondary">Anulează</a>
+        </div>
+    </form>
+{% endblock %}
